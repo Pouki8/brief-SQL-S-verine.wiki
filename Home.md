@@ -2,13 +2,14 @@ Welcome to the brief-SQL-S-verine wiki!
 
 # Brief SQL
 
-### J’ai en premier créer ma base de données :
+### 1 - J’ai en premier créer ma base de données :
 ```SQL
 CREATE database brief_sql_Zapata;
 ```
 
+
+### 2 - Création des tables :
 Ensuite j’ai créé mes tables en suivant les demandes, et modifié au fur et à mesure que j’avançais dans l’exercice. Une fois tout le code des tables créés, j’ai validé chaque table les unes après les autres (en mettant les autres en commentaire), pour vérifié si il y avait des erreurs en validant. J’ai corrigé les tables lorsqu’une erreur ressortait.
-### Création des tables 👍 
 ```SQL
 CREATE table Editeurs(
 EditeursID int not null auto_increment,
@@ -50,7 +51,8 @@ constraint Auteurs_Pays_FK foreign key (id_pays) references Pays(PaysID)
 );
 ```
 
-### Ensuite, j’ai saisie toutes les données que je souhaitais mettre dans les tables :
+
+### 3 - Ensuite, j’ai saisie toutes les données que je souhaitais mettre dans les tables :
 ```SQL
 INSERT INTO Pays (libelle) values ("France"), ("Portugal"), ("Algérie");
 
@@ -68,7 +70,8 @@ INSERT INTO Livres (titre, id_isbn) values ("Java pour les nuls", 4), ("Angular 
 ("Hacker en 20 min.", 3), ("La Beyonce en moi", 6);
 ```
 
-### Puis j’ai ajouté la table de jointure entre les auteurs et les livres :
+
+### 4 - Puis j’ai ajouté la table de jointure entre les auteurs et les livres :
 ```SQL
 CREATE table Livre_Auteur (
 livreID int not null,
@@ -78,12 +81,14 @@ constraint Livre_Auteur_Livres_FK foreign key (livreID) references Livres(livres
 constraint Livre_Auteur_Auteurs_FK foreign key (auteurID) references Auteurs(auteursID));
 ```
 
-### Puis j’ai ajouté les données pour attribuer chaque livre aux auteurs dédiés :
+
+### 5 - Puis j’ai ajouté les données pour attribuer chaque livre aux auteurs dédiés :
 ```SQL
 INSERT INTO Livre_Auteur (livreID, auteurID) values (7, 1), (8, 2), (9, 3), (10, 4), (10, 6), (11, 7), (12, 5);
 ```
 
-### J’ai ensuite fait une requête d’afficher tous les livres écrits par tel auteur (en prenant l'id de l'auteur), en affichant son nom,le titre du livre, le nom de l'éditeur et le code isbn (4 join !!!) et en ordre alphabétique des nom d’Auteurs :
+
+### 6 - J’ai ensuite fait une requête d’afficher tous les livres écrits par tel auteur (en prenant l'id de l'auteur), en affichant son nom,le titre du livre, le nom de l'éditeur et le code isbn (4 join !!!) et en ordre alphabétique des nom d’Auteurs :
 ```SQL
 SELECT Auteurs.nom, Auteurs.prenom, Livres.titre, Editeurs.nom, ISBN.code from Livre_Auteur 
 JOIN Auteurs on Livre_Auteur.auteurID = Auteurs.AuteursID 
@@ -93,7 +98,8 @@ JOIN Editeurs on ISBN.id_editeur = Editeurs.EditeursID
 ORDER BY Auteurs.nom;
 ```
 
-### Puis j’ai fait une requête pour rechercher tous les livres écrits par des auteurs de tel pays(en prenant l'id du pays), afficher le titre du livre, le nom de l'auteur seulement :
+
+### 7 - Puis j’ai fait une requête pour rechercher tous les livres écrits par des auteurs de tel pays(en prenant l'id du pays), afficher le titre du livre, le nom de l'auteur seulement :
 ```SQL
 SELECT Livres.titre, Auteurs.nom from Livre_Auteur 
 JOIN Livres  on Livre_Auteur.livreID = Livres.LivresID 
@@ -101,7 +107,8 @@ JOIN Auteurs on Auteurs.AuteursID =Livre_Auteur.auteurID
 WHERE Auteurs.id_pays  = 1 ;
 ```
 
-### Et enfin, la requête pour rechercher tous les livres publiés par tel éditeur (en prenant l'id de l'éditeur) et afficher le nom du livre, le code isbn et le nom du ou des auteurs :
+
+### 8 -Et enfin, la requête pour rechercher tous les livres publiés par tel éditeur (en prenant l'id de l'éditeur) et afficher le nom du livre, le code isbn et le nom du ou des auteurs :
 ```SQL
 SELECT Livres.titre, Auteurs.nom from Livre_Auteur 
 JOIN Livres  on Livre_Auteur.livreID = Livres.LivresID 
